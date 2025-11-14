@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Update User | Apollonia Dental Practice{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Update Employee</h2>
+
+<div class="form-wrapper">
+  <!-- Search/Select Employee Section -->
+  <div class="search-section">
+    <label for="employee-select">Select Employee to Update</label>
+    <select id="employee-select" name="employee_id" required>
+      <option value="">-- Select an Employee --</option>
+      {% for employee in employees %}
+      <option value="{{ employee.id }}" 
+              data-name="{{ employee.Name }}" 
+              data-surname="{{ employee.Surname }}" 
+              data-department="{{ employee.Department }}">
+        {{ employee.Name }} {{ employee.Surname }} ({{ employee.Department }})
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- Update Form (Hidden until employee is selected) -->
+  <form id="update-form" method="POST" action="/update-user" style="display: none;">
+    <input type="hidden" id="employee-id" name="employee_id" value="">
+    
+    <label for="first_name">First Name</label>
+    <input
+      type="text"
+      id="first_name"
+      name="first_name"
+      required
+      placeholder="Enter first name"
+    >
+
+    <label for="surname">Surname</label>
+    <input
+      type="text"
+      id="surname"
+      name="surname"
+      required
+      placeholder="Enter surname"
+    >
+
+    <label for="department">Department</label>
+    <select id="department" name="department" required>
+      <option value="">Select a Department</option>
+      <option value="General Dentistry">General Dentistry</option>
+      <option value="Pediatric Dentistry">Pediatric Dentistry</option>
+      <option value="Restorative Dentistry">Restorative Dentistry</option>
+      <option value="Surgery">Surgery</option>
+      <option value="Orthodontics">Orthodontics</option>
+    </select>
+
+    <div class="btn-container">
+      <button type="submit" class="btn-primary">Update Employee</button>
+      <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+    </div>
+  </form>
+
+  <!-- Empty State Message -->
+  <div id="empty-state" class="empty-state">
+    <p>👆 Please select an employee from the dropdown above to update their information.</p>
+  </div>
+</div>
+
+{% endblock %}

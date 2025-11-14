@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Departments | Apollonia Dental Practice{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Departments</h2>
+<div class="department-grid">
+  {% for dept in data %}
+  <div class="department-card">
+    <h4>{{ dept.Name }}</h4>
+    <ul>
+      {% for emp in dept.Employees %}
+      <li>{{ emp }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

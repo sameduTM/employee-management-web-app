@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Apollonia Dental Practice{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- ADD THIS LINE: -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <link href="/css/style.css?v=3" rel="stylesheet" />
+
+  {% block head %}{% endblock %}
+</head>
+
+<body>
+  <nav>
+    <div class="container">
+      <h1>Apollonia Dental Care</h1>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/add-user">Add User</a></li>
+        <li><a href="/edit-user">Update User</a></li>
+        <li><a href="/employees">Employees</a></li>
+        <li><a href="/departments">Departments</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Apollonia Dental Practice | <a href="/contact">Contact Us</a></p>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>

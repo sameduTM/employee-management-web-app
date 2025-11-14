@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.Name }} {{ user.Surname }} | Apollonia Dental Practice{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+  <div class="profile-header">
+    <h2>{{ user.Name }} {{ user.Surname }}</h2>
+    <p>{{ user.Department }}</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="profile-details">
+    <p><strong>First Name:</strong> {{ user.Name }}</p>
+    <p><strong>Last Name:</strong> {{ user.Surname }}</p>
+    <p><strong>Department:</strong> {{ user.Department }}</p>
+  </div>
+
+  <a href="/employees" class="btn-back">← Back to Employees</a>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Add User | Apollonia Dental Practice{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Add New Employee</h2>
+<div class="form-wrapper">
+  <form method="POST" action="/add-user">
+    <label for="first_name">First Name</label>
+    <input type="text" id="first_name" name="Name" required>
+
+    <label for="surname">Surname</label>
+    <input type="text" id="surname" name="Surname" required>
+
+    <label for="department">Department</label>
+    <select id="department" name="Department" required>
+      <option value="">Select a Department</option>
+      {% for department in departments %}
+      <option>{{ department.Name }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="btn-primary">Add Employee</button>
+  </form>
+</div>
+{% endblock %}

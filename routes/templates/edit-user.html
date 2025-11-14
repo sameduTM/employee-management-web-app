@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.Name }} {{ user.Surname }} | Apollonia Dental Practice{% endblock %}
+
+{% block content %}
+<h2>Edit Employee</h2>
+
+<div class="user-wrapper">
+  <form method="POST" action="/user/{{ user.id }}">
+    <label for="first_name">First Name</label>
+    <input
+      type="text"
+      id="first_name"
+      name="first_name"
+      value="{{ user.Name }}"
+      required
+    >
+
+    <label for="surname">Surname</label>
+    <input
+      type="text"
+      id="surname"
+      name="surname"
+      value="{{ user.Surname }}"
+      required
+    >
+
+    <label for="department">Department</label>
+    <select id="department" name="department" required>
+      <option value="">Select a Department</option>
+      <option value="General Dentistry" {% if user.Department == "General Dentistry" %}selected{% endif %}>General Dentistry</option>
+      <option value="Pediatric Dentistry" {% if user.Department == "Pediatric Dentistry" %}selected{% endif %}>Pediatric Dentistry</option>
+      <option value="Restorative Dentistry" {% if user.Department == "Restorative Dentistry" %}selected{% endif %}>Restorative Dentistry</option>
+      <option value="Surgery" {% if user.Department == "Surgery" %}selected{% endif %}>Surgery</option>
+      <option value="Orthodontics" {% if user.Department == "Orthodontics" %}selected{% endif %}>Orthodontics</option>
+    </select>
+
+    <div class="btn-container">
+      <button type="submit" class="btn-primary">Save Changes</button>
+      <a href="/employees" class="btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Employees | Apollonia Dental Practice{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Our Team</h2>
+<div class="employee-list">
+    {% for employee in employees %}
+    <div class="employee-card" onclick="window.location.href='/user/{{ employee.id }}'">
+        <h4>{{ employee.Name }} {{ employee.Surname }}</h4>
+        <p>{{ employee.Department }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
