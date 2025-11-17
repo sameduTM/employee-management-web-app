@@ -1,6 +1,6 @@
 import { connect } from 'mongoose';
 
-const server = "127.0.0.1:27017";
+const server = "localhost:27017";
 const database = "apolloniaDP";
 
 class Database {
@@ -14,7 +14,7 @@ class Database {
             console.log('Database connection successful');
         })
         .catch((err) => {
-            console.error('Database connection error');
+            console.error('Database connection error:', err);
         });
     }
 }

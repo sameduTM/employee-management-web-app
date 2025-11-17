@@ -1,6 +1,5 @@
 import User from "../models/employee.js";
 import mongoose from "mongoose";
-import db from "../config/db.js";
 
 const ObjectId = mongoose.Types.ObjectId;
 
@@ -10,11 +9,12 @@ class UserService {
         const { Name, Surname, Department = null } = user;
 
         try {
-            await User.insertOne({
+            const user = await User.insertOne({
                 Name,
                 Surname,
                 Department,
             });
+            return user;
         } catch (err) {
             return err;
         }
