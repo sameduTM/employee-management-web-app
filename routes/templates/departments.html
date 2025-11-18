@@ -5,12 +5,12 @@
 {% block content %}
 <h2 class="text-center mb-4">Departments</h2>
 <div class="department-grid">
-  {% for dept in data %}
+  {% for dept in departments %}
   <div class="department-card">
     <h4>{{ dept.Name }}</h4>
     <ul>
       {% for emp in dept.Employees %}
-      <li>{{ emp }}</li>
+      <li>{{ emp.Name }} {{ emp.Surname }}</li>
       {% endfor %}
     </ul>
   </div>

@@ -1,7 +1,6 @@
-import js from "@eslint/js";
-import globals from "globals";
-import { defineConfig } from "eslint/config";
+import { defineConfig } from 'eslint/config';
 
-export default defineConfig([
-  { files: ["**/*.{js,mjs,cjs}"], plugins: { js }, extends: ["js/recommended"], languageOptions: { globals: globals.browser } },
-]);
+/**
+ * Minimal ESLint config. The legacy `.eslintrc.cjs` is used for semistandard rules.
+ */
+export default defineConfig({});

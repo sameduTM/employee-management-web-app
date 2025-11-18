@@ -4,86 +4,77 @@ import DepartmentService from "../services/deptService.js";
 
 const userAPIRouter = express.Router();
 
-// Define the routes
+/** Define the API routes */
 userAPIRouter.get('/api/', (req, res) => {
-    res.send({ status: "OK" });
+    res.json({ status: "OK" });
 });
 
-userAPIRouter.get('/api/employees', (req, res) => {
-    const allUsers = UserService.getAllUsers();
-    allUsers.then((employees) => {
-        res.json(employees);
-    });
-});
-
-userAPIRouter.get('/api/user/:id', (req, res) => {
-    const { id } = req.params;
-    const user = UserService.getUserById(id);
-    user.then((data) => {
-        res.json(data);
-    }).catch((err) => {
-        res.json(err);
-    });
-});
-
-userAPIRouter.get('/api/edit-user/:id', (req, res, next) => {
-    const { id } = req.params;
-    const user = UserService.getUserById(id);
-    user.then((data) => {
-        res.json(data);
-    }).catch((err) => {
-        res.json(err);
-    });
-    next();
-});
-
-userAPIRouter.post('/api/create-user', (req, res) => {
-    const user = req.body;
-    const { Department } = user;
+userAPIRouter.get('/api/employees', async (req, res) => {
     try {
-        UserService.createUser(user);
-        if (Department) {
-            const dept = DepartmentService.getDeptByName(Department);
-            dept.then((data) => {
-                data.Employees.push(user.Name + ' ' + user.Surname);
-                data.save();
-                res.json({ success: "Department created!"});
-            });
-        }
+        const employees = await UserService.getAllUsers();
+        res.json(employees);
     } catch (err) {
-        console.log(err);
+        res.status(500).json({ error: err.message });
     }
 });
 
-userAPIRouter.route('/api/update-user/:id')
-    .all((req, res, next) => {
-        next();
-    })
-    .get((req, res) => {
-        const data = UserService.getAllUsers();
-        data.then((employees) => {
-            res.render('update-user.html', { title: 'update user', employees });
-        });
-    })
-    .put((req, res) => {
+userAPIRouter.get('/api/user/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const user = await UserService.getUserById(id);
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+        res.json(user);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+userAPIRouter.post('/api/create-user', async (req, res) => {
+    try {
+        const user = req.body;
+        if (!user.Name || !user.Surname) {
+            return res.status(400).json({ error: 'Name and Surname are required' });
+        }
+        const created = await UserService.createUser(user);
+        if (user.Department) {
+            const dept = await DepartmentService.getDeptByName(user.Department);
+            if (dept) {
+                await DepartmentService.addEmployeeToDept(dept._id, created._id);
+            }
+        }
+        res.status(201).json({ success: true, data: created });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+userAPIRouter.put('/api/update-user/:id', async (req, res) => {
+    try {
         const { id } = req.params;
         const data = req.body;
-        try {
-            UserService.updateUserById(id, data);
-            res.json({ status: "employee record update successful" });
-        } catch (err) {
-            console.error(err);
+        const updated = await UserService.updateUserById(id, data);
+        if (!updated) {
+            return res.status(404).json({ error: 'User not found' });
         }
-    });
+        res.json({ status: "employee record update successful", data: updated });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
-userAPIRouter.delete('/api/deleteUser/:id', (req, res) => {
-    const { id } = req.params;
-    const status = UserService.deleteUserById(id);
-    status.then(() => {
-        res.redirect('/employees');
-    }).catch((err) => {
-        console.error(err);
-    });
+userAPIRouter.delete('/api/deleteUser/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const deleted = await UserService.deleteUserById(id);
+        if (!deleted) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+        res.json({ success: true, message: 'User deleted' });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 export default userAPIRouter;

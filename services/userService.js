@@ -5,47 +5,50 @@ const ObjectId = mongoose.Types.ObjectId;
 
 class UserService {
     static async createUser(user) {
-        // create a user
         const { Name, Surname, Department = null } = user;
 
         try {
-            const user = await User.insertOne({
+            const createdUser = await User.create({
                 Name,
                 Surname,
                 Department,
             });
-            return user;
+            return createdUser;
         } catch (err) {
             return err;
         }
     }
 
     static async getAllUsers() {
-        // get all employees
         const allUsers = await User.find({});
         return allUsers;
     }
 
     static async getUserById(id) {
-        // get user by id
-        const user = await User.findOne({ _id: new ObjectId(id) });
+        if (!mongoose.isValidObjectId(id)) return null;
+        const user = await User.findById(id);
         return user;
     }
 
     static async updateUserById(id, data) {
-        // update employee details by id
         const user = await this.getUserById(id);
+        if (!user) return null;
 
-        for (const key in data) {
-            if (["Name", "Surname", "Department"].includes(key)) {
+        const allowed = ["Name", "Surname", "Department"];
+        let changed = false;
+        for (const key of allowed) {
+            if (Object.prototype.hasOwnProperty.call(data, key)) {
                 user[key] = data[key];
-                user.save();
+                changed = true;
             }
         }
+        if (changed) {
+            await user.save();
+        }
+        return user;
     }
 
     static async deleteUserById(id) {
-        // delete employee by id
         const deletedUser = await User.findOneAndDelete({ _id: new ObjectId(id) });
         return deletedUser;
     }

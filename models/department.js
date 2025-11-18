@@ -6,10 +6,12 @@ const departmentSchema = new mongoose.Schema({
         required: true,
         unique: true,
     },
-    Employees: {
-        type: Array,
-        required: false,
-    },
+    Employees: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+        },
+    ],
 });
 
 const Department = mongoose.model('Department', departmentSchema);

@@ -1,15 +1,17 @@
+/* eslint-env node */
 import { connect } from 'mongoose';
 
-const server = "localhost:27017";
-const database = "apolloniaDP";
+const defaultServer = 'localhost:27017';
+const defaultDatabase = 'apolloniaDP';
+
+const mongoUri = (globalThis.process && globalThis.process.env && globalThis.process.env.MONGO_URI) || `mongodb://${defaultServer}/${defaultDatabase}`;
 
 class Database {
     constructor() {
         this._connect();
     }
-
     _connect() {
-        connect(`mongodb://${server}/${database}`)
+        connect(mongoUri)
         .then(() => {
             console.log('Database connection successful');
         })
